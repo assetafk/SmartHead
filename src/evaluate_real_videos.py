@@ -4,6 +4,7 @@ from typing import List, Dict, Any
 
 import cv2
 import numpy as np
+from PIL import Image
 import torch
 from tqdm import tqdm
 
@@ -54,7 +55,8 @@ def run_inference_on_videos(
                 frame = _read_frame_at(path, 0)
                 if frame is None:
                     frame = np.zeros((224, 224, 3), dtype=np.uint8)
-            frame_t = transform(frame)
+            frame_img = Image.fromarray(frame)
+            frame_t = transform(frame_img)
             frames_tensors.append(frame_t)
 
         video_tensor = torch.stack(frames_tensors, dim=0).unsqueeze(0).to(device)  # (1, T, C, H, W)

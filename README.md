@@ -88,6 +88,17 @@ python -m src.evaluate_kaggle_val \
 
 This will compute accuracy, precision, recall, F1-score and confusion matrix, and save them under `results/`.
 
+### Example validation results
+
+For one of the training runs on the Kaggle dataset, the model achieved:
+
+- **Accuracy**: 93.75%
+- **Precision (violence class)**: 0.94
+- **Recall (violence class)**: 0.94
+- **F1-score (violence class)**: 0.94
+
+These values are stored in `results/val_metrics.json`.
+
 ## Evaluation on real-world videos
 
 Prepare a directory with 3–5 real videos (e.g. `.mp4`, `.avi`) you want to test:
